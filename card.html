@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Components - Card</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #1a1a1a;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+        
+        h1 {
+            color: #ff8c00;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Příklad Web Component - Card</h1>
+    
+    <!-- Použití komponenty -->
+    <custom-card title="Můj první card">
+        Toto je obsah uvnitř card komponenty. Můžete sem dát jakýkoliv text.
+    </custom-card>
+    
+    <custom-card title="Druhý příklad">
+        Web Components jsou moderní způsob vytváření znovupoužitelných komponent!
+    </custom-card>
+
+    <script>
+        // Definice Web Component
+        class CustomCard extends HTMLElement {
+            constructor() {
+                super();
+                
+                // Vytvoříme Shadow DOM pro zapouzdření stylů
+                this.attachShadow({ mode: 'open' });
+            }
+            
+            connectedCallback() {
+                // Získáme atribut title
+                const title = this.getAttribute('title') || 'Bez názvu';
+                
+                // Získáme obsah (body) z mezi tagů
+                const bodyContent = this.innerHTML;
+                
+                // Vytvoříme HTML strukturu
+                this.shadowRoot.innerHTML = `
+                    <style>
+                        .card {
+                            background-color: #2d2d2d;
+                            border: 2px solid #ff8c00;
+                            border-radius: 15px;
+                            padding: 20px;
+                            margin: 20px auto;
+                            max-width: 600px;
+                            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+                        }
+                        
+                        .card-title {
+                            color: #ff8c00;
+                            font-size: 24px;
+                            font-weight: bold;
+                            margin: 0 0 15px 0;
+                            padding-bottom: 10px;
+                            border-bottom: 2px solid #ff8c00;
+                        }
+                        
+                        .card-body {
+                            color: #e0e0e0;
+                            font-size: 16px;
+                            line-height: 1.6;
+                        }
+                    </style>
+                    
+                    <div class="card">
+                        <div class="card-title">${title}</div>
+                        <div class="card-body">${bodyContent}</div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Registrujeme komponentu
+        customElements.define('custom-card', CustomCard);
+    </script>
+</body>
+</html>
